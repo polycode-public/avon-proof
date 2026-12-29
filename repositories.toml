@@ -20,7 +20,7 @@ visibility = "public"
 # pass it, and a rule that asks for a branch that is up to date must be off.
 direct_to_main = "docs"
 # The command that proves a change. The pre-push hook runs it. Put the command of your own tests here, such as "npm test".
-check = "npm run test:kit"
+check = "npm test"
 # The workflow that puts main live, and what it serves. Without them the board shows nothing as live. The commits of the
 # board are on main too: give the push trigger of that workflow `paths-ignore: ["**.md", ".claude/**", "measures/**"]`, or
 # each of them starts a deploy.
