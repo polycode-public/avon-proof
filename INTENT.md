@@ -15,6 +15,7 @@ a website with a legally safe pong clone
 What /build-intent assumed. Correct a line, and type /build-intent again.
 
 - "Legally safe" means that the name, the code, the pictures and the sounds are made for this site, and that the idea of two bats and a ball is free to use. This is not the advice of a lawyer.
+- The game has a look of its own: no white blocks on a black field, no dashed centre line and no block digits, because Atari has sued over the "look and feel" of a game like it.
 - The game has a name of its own: "Bat & Rally". The search of the trade mark registers for that name is a step of a person.
 - One person plays against the computer. Two players, a table of high scores and play over the internet are left out.
 - The site has the free address of its host. A name of your own comes later.
