@@ -11,8 +11,8 @@ import { describe, it } from "node:test";
 const NAMES = /pong|atari/i;
 // Text alone: a picture, a sound or a typeface of another maker cannot be in one of these with nobody seeing it.
 const KINDS = new Set([".css", ".html", ".js", ".mjs", ".svg"]);
-// The addresses of others that the site names, but for this machine. A page links to the first two, and the third names the form of a picture.
-const ADDRESSES = new Set(["https://www.gnu.org/licenses/agpl-3.0.html", "https://github.com/polycode-public/avon-proof", "http://www.w3.org/2000/svg"]);
+// The addresses of others that the site names, but for this machine. A page links to the first three, and the last names the form of a picture.
+const ADDRESSES = new Set(["https://www.gnu.org/licenses/agpl-3.0.html", "https://github.com/polycode-public/avon-proof", "https://github.com/polycode-public/avon-proof/issues", "http://www.w3.org/2000/svg"]);
 
 const site = new URL("../../site/", import.meta.url);
 const paths = readdirSync(site, { recursive: true, withFileTypes: true })
