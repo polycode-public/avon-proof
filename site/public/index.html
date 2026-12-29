@@ -5,14 +5,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A game of bat and ball against the computer. The first to 5 points wins." />
     <title>Bat &amp; Rally</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="icon.svg" />
+    <script type="module" src="game.js"></script>
   </head>
   <body>
     <main>
       <h1>Bat &amp; Rally</h1>
-      <p>A game of bat and ball is on its way to this page.</p>
+      <div class="scores">
+        <p class="you">You <strong id="you">0</strong></p>
+        <p class="them">Computer <strong id="them">0</strong></p>
+      </div>
+      <canvas id="court" width="800" height="600" role="img" aria-label="The court. Your bat is on the left, and the bat of the computer is on the right."></canvas>
+      <p id="status" role="status">The first to 5 points wins.</p>
+      <div class="controls">
+        <button id="play" type="button">Start</button>
+        <button id="sound" type="button" class="quiet" aria-pressed="false">Sound</button>
+        <p>Longest rally: <strong id="longest">0</strong></p>
+      </div>
+      <h2>How to play</h2>
+      <p>Stop the ball with your bat, and send it past the bat of the computer. The end of your bat sends the ball away at a steep angle.</p>
+      <ul>
+        <li>Touch: put a finger on the court, and move it up and down</li>
+        <li>Mouse: move it up and down over the court</li>
+        <li>Keyboard: the up and down arrows, or W and S</li>
+      </ul>
     </main>
+    <footer><a href="about.html">About this game</a></footer>
   </body>
 </html>

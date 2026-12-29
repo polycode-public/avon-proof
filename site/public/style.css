@@ -26,10 +26,16 @@ body {
   font: 1.125rem/1.5 ui-rounded, system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
-main {
+main,
+footer {
   max-width: 52rem;
   margin: 0 auto;
   padding: 1rem;
+}
+footer a {
+  display: inline-block;
+  margin-right: 1.5rem;
+  padding: 0.25rem 0;
 }
 a {
   color: var(--link);
@@ -37,4 +43,86 @@ a {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* The court has the same colours in light and in dark. court.js reads them. */
+:root {
+  --court: #12433f;
+  --court-far: #1b5a4c;
+  --line: #3f8574;
+  --bat-you: #ff9f6b;
+  --bat-them: #b9a5ff;
+  --ball: #ffe08a;
+}
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+h2 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.25rem;
+}
+p,
+ul {
+  margin: 0.5rem 0;
+}
+/* The page is as wide as the height of the screen allows, so that the court and the button show together. */
+main,
+footer {
+  max-width: clamp(20rem, calc((100vh - 15rem) * 4 / 3), 52rem);
+}
+.scores,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.scores strong {
+  font-size: 1.75rem;
+}
+.scores p {
+  margin: 0;
+  padding: 0 0.5rem;
+  border-bottom: 5px solid var(--bat-you);
+}
+.scores .them {
+  border-color: var(--bat-them);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+  border-radius: 1rem;
+  background: var(--court);
+  /* A finger on the court moves the bat, and does not scroll or zoom the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button {
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--link);
+  color: var(--page);
+  font: inherit;
+  font-weight: 600;
+}
+.quiet {
+  min-width: 0;
+  border: 2px solid var(--link);
+  background: transparent;
+  color: var(--link);
+}
+/* A tick says that the sound is on, and not the colour alone. */
+.quiet[aria-pressed="true"]::before {
+  content: "✓ " / "";
+}
+.controls p {
+  margin-left: auto;
 }
