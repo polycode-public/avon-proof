@@ -27,9 +27,11 @@ The kit had each part that the site needed. The part `security` was added becaus
 |---|---|
 | [#3](https://github.com/polycode-public/avon-proof/pull/3) | The first page, its stack and the part `security` |
 | [#4](https://github.com/polycode-public/avon-proof/pull/4) | The whole game: GAME1, GAME2, LAW1 and GAME3 |
-| The branch `claude/statement` | The accessibility statement, after the first version of this report |
+| [#5](https://github.com/polycode-public/avon-proof/pull/5) | The accessibility statement |
 
-`bin/aws-setup` made one deploy role in AWS and one repository variable, after a yes from the operator.
+`bin/aws-setup` made one deploy role in AWS and one repository variable, after a yes from the operator. The operator made the repository public. `bin/github-settings apply` then turned on secret scanning, push protection and private vulnerability reporting, also after a yes.
+
+After #5, the 12 browser tests and the 12 site tests passed on the live address, at the commit 11ef815.
 
 ## The proofs
 

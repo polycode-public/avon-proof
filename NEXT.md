@@ -12,13 +12,9 @@ The five sections say what carries a row to its end. **In flight**: a branch, a 
 
 ## In flight
 
-- [ ] **LAW3. The accessibility statement on the site.** The branch `claude/statement` and pull request #5 wait for CI. Then merge, and the browser tests pass on the live address with the new page. **Source**: REPORT_BAT_AND_RALLY.md. **Owner**: Claude Code. **Model**: Opus. **Size**: ~5 files. **Repository**: supervisor.
-
 ## Machine-only
 
 ## Machine-ask
-
-- [ ] **SET1. Turn on the security settings of a public repository.** `bin/github-settings apply` turns on secret scanning, push protection and private vulnerability reporting, after a yes from the operator. `SECURITY.md` sends people to that private report. A second `bin/github-settings plan` shows no difference. **Source**: SECURITY.md. **Owner**: Claude Code. **Model**: Haiku. **Size**: ~0 files. **Repository**: supervisor.
 
 ## Human-driven
 
