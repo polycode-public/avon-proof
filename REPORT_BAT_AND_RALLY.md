@@ -1,6 +1,6 @@
 # Report: Bat & Rally, 2026-12-29
 
-**The game is live at https://3fx79e945k.execute-api.eu-west-2.amazonaws.com, and each of the five criteria of `INTENT.md` has a proof on the live site.** The work took about 20 minutes from the first commit of the intent (10:31) to the last proof (10:49). Claude Code did it in one session, with no sub-agent. This was a short internal exercise.
+**The game was live on 2026-12-29 at https://3fx79e945k.execute-api.eu-west-2.amazonaws.com, and each of the five criteria of `INTENT.md` was proved there.** The operator took the site down on the same day with `bin/aws-remove`. `node site/server.js` runs the game on a computer. The work took about 20 minutes from the first commit of the intent (10:31) to the last proof (10:49). Claude Code did it in one session, with no sub-agent. This was a short internal exercise.
 
 ## The request
 
@@ -71,4 +71,4 @@ A pause button, mouse control, the count of the longest rally, and the sounds.
 
 ## Cost
 
-AWS costs about 0.06 USD a month for 10,000 visits, by estimate. GitHub Actions costs nothing for a public repository.
+AWS costs nothing now, because the stack is removed. The live site was about 0.06 USD a month for 10,000 visits, by estimate. GitHub Actions costs nothing for a public repository.

@@ -9,7 +9,7 @@ This file is the record of the account. It is yours: the kit laid it once. The s
 | Region | `aws_region` of `repositories.toml` |
 | Sign-in | `aws_profile`, and `aws_sso_session` when the account uses IAM Identity Center |
 | Budget, and who gets its mail | The account has monthly budgets. The operator |
-| Setup done on | 2026-12-29 |
+| Setup done on | 2026-12-29, and removed on the same day with `bin/aws-remove`. `bin/aws-setup` makes it again |
 
 Put no address of a person and no key here, because git keeps each version.
 
