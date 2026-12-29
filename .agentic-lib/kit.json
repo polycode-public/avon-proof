@@ -935,7 +935,7 @@
     },
     "lib/secrets/program.mjs": {
       "set": "secrets",
-      "sha256": "b8263246db9338d9f12bc943f1730f7e451a1ba1983ed974f11c94e6082e28ee"
+      "sha256": "3baa3eb26a921321f8713ecc16df7171cdae924559882f423df93dd4a7ce57fd"
     },
     "lib/secrets/register.mjs": {
       "set": "secrets",
@@ -943,7 +943,7 @@
     },
     "lib/secrets/workflows.mjs": {
       "set": "secrets",
-      "sha256": "da2ad33f760e1948943f82778f0c46d16a47ef70121ac44cf8c6b54e050caef8"
+      "sha256": "c6389397e864be148633c5c7e5d40038726fe8a2a4e5f5007408edee4ef36d1b"
     },
     "lib/security-checks/code.mjs": {
       "set": "security-checks",
