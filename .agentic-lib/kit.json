@@ -6,12 +6,13 @@
     "behaviour",
     "accessibility",
     "secrets",
-    "security-checks"
+    "security-checks",
+    "security"
   ],
   "files": {
     ".agentic-lib/PARTS.md": {
       "set": "kit",
-      "sha256": "5820e0ebf318f6aebefa3a3cc55793cdc5313faed6b9f136da932a0abc307f21"
+      "sha256": "c9f8245238e9a29bb3a8bdc8eb0eac4875f42666e38b99da16b58738957cceb2"
     },
     ".agentic-lib/allowed.json": {
       "kind": "once",
@@ -276,6 +277,10 @@
       "set": "kit",
       "sha256": "084c479446c83df56d8501e235b27104d1c8aebd322485897334abae885679d1"
     },
+    ".claude/skills/code-security-review/SKILL.md": {
+      "set": "security",
+      "sha256": "5c38b163d496f5f8ace4f7f4d686babc8149739af72bdbb22ee7a7d5aa1e6472"
+    },
     ".claude/skills/compact-ready/SKILL.md": {
       "set": "kit",
       "sha256": "f36c5aba2e8ff4ed206e6023aaca16c8e117d6313ea33453b8ec3f7f837f8ddd"
@@ -334,9 +339,17 @@
       "set": "secrets",
       "sha256": "df341b8868abf067182b36efb05d50594692d6605c82d95ca05c8aa513c83b46"
     },
+    ".claude/skills/security-alerts/SKILL.md": {
+      "set": "security",
+      "sha256": "690898835277e94bc9b260bc2026075e7b6781274d640a29127675bf3a85d2e6"
+    },
     ".claude/skills/security-checks/SKILL.md": {
       "set": "security-checks",
       "sha256": "e66e8f0fea4b8adb7e404d31b6b403c9b047c04ed38ad4ac0e56e8676025fcc6"
+    },
+    ".claude/skills/security-overview/SKILL.md": {
+      "set": "security",
+      "sha256": "6423680c52d51f674c34b7174f591361d111f5ad53ef250e41098c6d2d29e878"
     },
     ".claude/skills/session-report/SKILL.md": {
       "set": "kit",
@@ -1189,6 +1202,10 @@
     "test/kit/repositories.test.mjs": {
       "set": "kit",
       "sha256": "460d78c420f543f371a1fe2023372acc632d15260afee126933122e452d4aca1"
+    },
+    "test/kit/security-findings.test.mjs": {
+      "set": "security",
+      "sha256": "6d74dd0b6a663129dcdcfebecc489e5146a2a03c9fe3501fac4f761699988b74"
     },
     "test/kit/skills.test.mjs": {
       "set": "kit",

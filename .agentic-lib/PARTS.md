@@ -72,6 +72,18 @@ Where a secret may be, a register with an issue before each replacement is due, 
 - **Steps of a person:** put each value in its place, in a terminal window or on the page of the service; make the checks scan and register of the workflow secret-scan required for main.
 - **Proof:** A false key is refused at the commit and on the pull request, and a register with an old date opens one issue that closes when the date is new.
 
+### security
+
+Read the security alerts, rank the findings of every source, and review the code by the kind of product.
+
+- **Suits an intent with:** people who sign in; payments or personal data; an agent that holds credentials; a repository that becomes public.
+- **Skills:** `/code-security-review`, `/security-alerts`, `/security-overview`.
+- **Accounts:** for a private repository, the paid security features of GitHub when their alerts are wanted.
+- **Tools:** gh with read access to the alerts; gitleaks, for the scan of the history.
+- **Cost:** None for a month on its own.
+- **Steps of a person:** decide on each finding that is accepted and not corrected.
+- **Proof:** `/security-alerts` gives a count or "off" for each repository, and git ignores the folder of the findings.
+
 ### security-checks
 
 Checks that run by themselves in CI: the workflows, ESLint's security rules, npm audit, licences, personal data and CodeQL.
@@ -144,18 +156,6 @@ A signed, encrypted channel that wakes the coordinator at the moment a cloud wor
 - **Cost:** Under 1 USD a month. The function runs each 9 minutes and at each message, and the table is charged for each request.
 - **Steps of a person:** say yes to the first deploy of the stack.
 - **Proof:** A worker sends its line, and a listener on the coordinator's machine prints it within seconds.
-
-### security
-
-Read the security alerts, rank the findings of every source, and review the code by the kind of product.
-
-- **Suits an intent with:** people who sign in; payments or personal data; an agent that holds credentials; a repository that becomes public.
-- **Skills:** `/code-security-review`, `/security-alerts`, `/security-overview`.
-- **Accounts:** for a private repository, the paid security features of GitHub when their alerts are wanted.
-- **Tools:** gh with read access to the alerts; gitleaks, for the scan of the history.
-- **Cost:** None for a month on its own.
-- **Steps of a person:** decide on each finding that is accepted and not corrected.
-- **Proof:** `/security-alerts` gives a count or "off" for each repository, and git ignores the folder of the findings.
 
 ### tick
 
