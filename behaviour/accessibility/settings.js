@@ -19,9 +19,9 @@ export default {
 
   // The page that `node scripts/accessibility.mjs statement` writes. An empty text stays out of the page.
   statement: {
-    file: "site/accessibility.html",
-    website: "this website",
-    organisation: "",
+    file: "site/public/accessibility.html",
+    website: "Bat & Rally",
+    organisation: "Polycode Limited",
     // How a person reports a problem. A person of the project fills this: at least one of the three.
     contact: { email: "", phone: "", page: "" },
     // In how many days you answer. Leave 0 when you cannot promise it.

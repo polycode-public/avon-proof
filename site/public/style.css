@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Polycode Limited */
+
+:root {
+  color-scheme: light dark;
+  --page: #fff8ec;
+  --text: #17302e;
+  --link: #0b5c55;
+  --focus: #a3410c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e2422;
+    --text: #f4ecdc;
+    --link: #8fe0d2;
+    --focus: #ffb784;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.125rem/1.5 ui-rounded, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+a {
+  color: var(--link);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

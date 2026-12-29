@@ -1,15 +1,15 @@
-# The AWS account of local/avon-proof
+# The AWS account of polycode-public/avon-proof
 
 This file is the record of the account. It is yours: the kit laid it once. The skill `aws-account` says how to set up the account and how to leave it. The skill `aws-stack` says how to add, deploy and prove a stack.
 
 | Fact | Value |
 |---|---|
 | Account | `aws_account` of `repositories.toml` |
-| Owner, and the other projects in it | |
+| Owner, and the other projects in it | Polycode Limited. The sandbox account, with word-team-rebuild, wordteam, sandbox-page, bedrock-meter and the relay of repositoryminus1 |
 | Region | `aws_region` of `repositories.toml` |
 | Sign-in | `aws_profile`, and `aws_sso_session` when the account uses IAM Identity Center |
-| Budget, and who gets its mail | |
-| Setup done on | |
+| Budget, and who gets its mail | Two monthly budgets of the account, 20 USD and 190 USD. The operator |
+| Setup done on | 2026-12-29 |
 
 Put no address of a person and no key here, because git keeps each version.
 
@@ -19,7 +19,7 @@ Each name starts with `<project>`: the name of the folder, with `-` for each cha
 
 | Stack | What it is | What it stores, and for how long |
 |---|---|---|
-| `<project>-hello` | The example: one Lambda function behind an HTTP API | Logs, 14 days |
+| `<project>-site` | The site: one Lambda function behind an HTTP API, with the files of `site/public/` | Logs, 14 days |
 
 ## Roles
 
