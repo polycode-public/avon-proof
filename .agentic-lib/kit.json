@@ -300,7 +300,7 @@
     },
     ".claude/skills/github-settings/SKILL.md": {
       "set": "github-settings",
-      "sha256": "ad0b692c80306bb82ad76dfca494706ff5a7c2562b61639653d3e17d3feadbd9"
+      "sha256": "23fa2300969da950e15ba32e222f19edf4faa42603dddfc865a9739961c852d3"
     },
     ".claude/skills/handover/SKILL.md": {
       "set": "kit",
@@ -815,15 +815,15 @@
     },
     "lib/github-settings/plan.mjs": {
       "set": "github-settings",
-      "sha256": "4d99b60ebbd64995e570a0bf95ad269e750cbb4bd7e8bb33f00c60b6f05014fe"
+      "sha256": "136285354fea99d317e7c0f0bc4baf089b3ca7033f117127420984cf1f7763c0"
     },
     "lib/github-settings/target.mjs": {
       "set": "github-settings",
-      "sha256": "37ad02c3be99f5c7f3f745cd951309675324e0fe16c8a328a144521f58391f0b"
+      "sha256": "3809da52f957b1b7e6464621b2cf6f9bb44e8d26da67904eba0d611adb31be6a"
     },
     "lib/github-settings/workflows.mjs": {
       "set": "github-settings",
-      "sha256": "0c091f78d65d3945232fb7db6a327551d6e332b826f347d99e0c808955bcb5e2"
+      "sha256": "a7e6f43f750f15d9a66e8ba43a66bda0c07dd9bc248d22e2cce2978488196b88"
     },
     "lib/intent/intent.mjs": {
       "set": "kit",
@@ -899,7 +899,7 @@
     },
     "lib/programs/github-settings.mjs": {
       "set": "github-settings",
-      "sha256": "4167dceaab82a3a8511b71ad68e311d2171f6cdcaefad0171f0aa0bb8a3a0283"
+      "sha256": "72347bcc274330fee5ad6e300fd13940a7dd90d471d1ab8463f7647e57a94058"
     },
     "lib/programs/in.mjs": {
       "set": "kit",

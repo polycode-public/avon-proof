@@ -35,6 +35,7 @@
     // GitHub finds secrets in the repository, and refuses a push that has one.
     "secret_scanning": true,
     "secret_scanning_push_protection": true,
+    "pay_in_a_private_repository": false,
     // Alerts for a package with a known fault, and pull requests that correct it.
     "dependabot_alerts": true,
     "dependabot_security_updates": true,
