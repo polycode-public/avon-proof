@@ -5,10 +5,10 @@ This file is the record of the account. It is yours: the kit laid it once. The s
 | Fact | Value |
 |---|---|
 | Account | `aws_account` of `repositories.toml` |
-| Owner, and the other projects in it | Polycode Limited. The sandbox account, with word-team-rebuild, wordteam, sandbox-page, bedrock-meter and the relay of repositoryminus1 |
+| Owner, and the other projects in it | Polycode Limited. The sandbox account, which other projects share |
 | Region | `aws_region` of `repositories.toml` |
 | Sign-in | `aws_profile`, and `aws_sso_session` when the account uses IAM Identity Center |
-| Budget, and who gets its mail | Two monthly budgets of the account, 20 USD and 190 USD. The operator |
+| Budget, and who gets its mail | The account has monthly budgets. The operator |
 | Setup done on | 2026-12-29 |
 
 Put no address of a person and no key here, because git keeps each version.
