@@ -90,6 +90,10 @@ canvas {
   margin-top: 0.75rem;
   border-radius: 1rem;
   background: var(--court);
+  /* A finger on the court moves the bat, and does not scroll or zoom the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 button {
   min-width: 8rem;

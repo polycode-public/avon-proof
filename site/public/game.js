@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Polycode Limited
 
-// The page of the game: the clock, the keys, the button and the words. The rules are in rules.js.
+// The page of the game: the clock, the keys, the finger, the button and the words. The rules are in rules.js.
 
 import { courtOf } from "./court.js";
-import { newGame, step } from "./rules.js";
+import { COURT, newGame, step } from "./rules.js";
 
 const KEYS = new Map([
   ["ArrowUp", -1],
@@ -90,6 +90,17 @@ function release({ code }) {
   input.move = KEYS.get([...held].at(-1)) ?? 0;
 }
 
+// A finger or a mouse on the court gives the height that the bat goes to. A finger that leaves the court keeps the bat.
+function point(event) {
+  const { top, height } = canvas.getBoundingClientRect();
+  input.target = ((event.clientY - top) / height) * COURT.height;
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+  canvas.setPointerCapture(event.pointerId);
+  point(event);
+});
+canvas.addEventListener("pointermove", point);
 addEventListener("keydown", press);
 addEventListener("keyup", release);
 addEventListener("blur", () => {
