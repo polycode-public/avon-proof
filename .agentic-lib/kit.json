@@ -1,0 +1,1206 @@
+{
+  "version": "9.0.0",
+  "parts": [
+    "aws",
+    "github-settings",
+    "behaviour",
+    "accessibility",
+    "secrets",
+    "security-checks"
+  ],
+  "files": {
+    ".agentic-lib/PARTS.md": {
+      "set": "kit",
+      "sha256": "5820e0ebf318f6aebefa3a3cc55793cdc5313faed6b9f136da932a0abc307f21"
+    },
+    ".agentic-lib/allowed.json": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "93452f2a47c2ad5b234707a32f8ed7381a7cd9ca668b39ad2c299e8689a628d9"
+    },
+    ".claude/hooks/board-questions.mjs": {
+      "set": "kit",
+      "sha256": "e1b2686322030fb72f46086c390d31dcbb76ff9f134502c7c955ed2243b900b4",
+      "executable": true
+    },
+    ".claude/hooks/board-questions.test.mjs": {
+      "set": "kit",
+      "sha256": "5f836e524d24abc8c1101f35f16a9dbf3d93a2ca5a8991676094f9e25abe7265"
+    },
+    ".claude/hooks/compact-ready-at-limit.mjs": {
+      "set": "kit",
+      "sha256": "c19e25dcfe7199711812797f7b0f086a857577c43a2058b535845e4aa540b22c",
+      "executable": true
+    },
+    ".claude/hooks/compact-ready-at-limit.test.mjs": {
+      "set": "kit",
+      "sha256": "a6dfa9ed351167d2a9ff5661fb2f7bca29f6b91753303655b6fa3d7b2b4ba33d"
+    },
+    ".claude/hooks/guard-push.mjs": {
+      "set": "kit",
+      "sha256": "a8259014eac9f06595c21580fc7b381ed964084c5ad9bacadf0d894a4e35f369",
+      "executable": true
+    },
+    ".claude/hooks/session-start.mjs": {
+      "set": "kit",
+      "sha256": "d124439020387089f5257023512f6e0a626ac20e84cd44ce9c16c1b4ea0eb966",
+      "executable": true
+    },
+    ".claude/hooks/session-start.test.mjs": {
+      "set": "kit",
+      "sha256": "4e4ac03b6334203aaeb765ee7b7f4e8c8a6e9791669c8a153bdd064972578cab"
+    },
+    ".claude/rules/secrets.md": {
+      "set": "secrets",
+      "sha256": "32761d3329a8d1b79e27bac9f24523bdd9f6429be70cc4b17537f5923b9a5f0c"
+    },
+    ".claude/settings.json": {
+      "kind": "merge",
+      "by": "keys",
+      "sets": [
+        "kit"
+      ],
+      "created": true,
+      "claims": [
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(grep:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(ls:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(gh issue list:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(gh pr list:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(gh pr view:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(gh pr checks:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(npm test:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(bin/in supervisor npm test:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "allow"
+          ],
+          "item": "Bash(bin/state:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git push --force:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git -C * push --force)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git -C * push --force *)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git rebase -i:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git -C * rebase -i *)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git branch -D main:*)"
+        },
+        {
+          "key": [
+            "permissions",
+            "deny"
+          ],
+          "item": "Bash(git -C * branch -D main)"
+        },
+        {
+          "key": [
+            "hooks",
+            "SessionStart"
+          ],
+          "item": {
+            "matcher": "startup|clear",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.mjs",
+                "timeout": 5
+              }
+            ]
+          }
+        },
+        {
+          "key": [
+            "hooks",
+            "PreToolUse"
+          ],
+          "item": {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-push.mjs",
+                "timeout": 15,
+                "statusMessage": "Checking push target"
+              }
+            ]
+          }
+        },
+        {
+          "key": [
+            "hooks",
+            "Stop"
+          ],
+          "item": {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/board-questions.mjs",
+                "timeout": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    ".claude/skills/accessibility/SKILL.md": {
+      "set": "accessibility",
+      "sha256": "5de2954432373290b9fa93293473e3d5bb3a8db6b2d8f74ca857cb6a4164a9fe"
+    },
+    ".claude/skills/accessibility/by-hand.md": {
+      "set": "accessibility",
+      "sha256": "f83c9923c3e39f99f46b0ccc5932443fe2527eccebcba8e551e78a6bc68e4447"
+    },
+    ".claude/skills/auto-merge-dry-run/SKILL.md": {
+      "set": "kit",
+      "sha256": "d52d9e14b444ca09cf3aa67ee61b532c7f0bb0ac096e16981f5ee2a1e732b901"
+    },
+    ".claude/skills/auto-merge/SKILL.md": {
+      "set": "kit",
+      "sha256": "f76acd5cf43a79e896e6734ce11c2fc1c1af5ac05764265801b46ec9ddbd29fc"
+    },
+    ".claude/skills/aws-account/SKILL.md": {
+      "set": "aws",
+      "sha256": "f335ed392ad424a068a391680399f2d01b0b015ab27c5f1e7eea1fd1389db2db"
+    },
+    ".claude/skills/aws-stack/SKILL.md": {
+      "set": "aws",
+      "sha256": "a9c01d158bd4fc573ad0036553c1c0fb70a59519a1bc400b1ef37abe2fbfaf0c"
+    },
+    ".claude/skills/behaviour-tests/SKILL.md": {
+      "set": "behaviour",
+      "sha256": "9e3c0cba4ad394f2e75dbbd386dbfbc5e2a0ecf36585f070a4d46b79c9c6b38c"
+    },
+    ".claude/skills/board/SKILL.md": {
+      "set": "kit",
+      "sha256": "8d272edbf53c27e3ebe7982e9edf2063013c85403da8da53baa0ec47db0922d6"
+    },
+    ".claude/skills/build-intent/SKILL.md": {
+      "set": "kit",
+      "sha256": "c925372d5157b4be577045c37a0ab81d67b9eafb5af8a5f1cdaeb71a231c08d2"
+    },
+    ".claude/skills/build-intent/forms.md": {
+      "set": "kit",
+      "sha256": "580ab9f98b681cee5a0b8f85dd8b8192ed2bc81c37d28d192dbb06a9c9b130b5"
+    },
+    ".claude/skills/build-intent/places.md": {
+      "set": "kit",
+      "sha256": "3c02007b48b7b368c1583580b27e4c4bb4ab7630dfdb85cfafa1e2071b198b78"
+    },
+    ".claude/skills/capabilities/SKILL.md": {
+      "set": "kit",
+      "sha256": "f78f6d21cf94d4a04ee5d32dfd8ce9598fbfe8a0f1e4a6766099a8d8dc29e6c7"
+    },
+    ".claude/skills/clean/SKILL.md": {
+      "set": "kit",
+      "sha256": "084c479446c83df56d8501e235b27104d1c8aebd322485897334abae885679d1"
+    },
+    ".claude/skills/compact-ready/SKILL.md": {
+      "set": "kit",
+      "sha256": "f36c5aba2e8ff4ed206e6023aaca16c8e117d6313ea33453b8ec3f7f837f8ddd"
+    },
+    ".claude/skills/compact-ready/gather.sh": {
+      "set": "kit",
+      "sha256": "32c3d4037d44146a274c184f387891dc37a7b630297ac5f93dbb465768fb11df",
+      "executable": true
+    },
+    ".claude/skills/cool-down/SKILL.md": {
+      "set": "kit",
+      "sha256": "0598e38286c5ed3fe06cc656c34a8a460b7d6b9904d1772abbf734322be76b9b"
+    },
+    ".claude/skills/do-next/SKILL.md": {
+      "set": "kit",
+      "sha256": "5288f0496ae4a97e3095d98c753e7aee898846fea2a4125ddf018fbd42c0635a"
+    },
+    ".claude/skills/do-next/code-names.txt": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "cab2aee135acd61f73233b7401d0f856acc1654917697ca587002fe31445cb4d"
+    },
+    ".claude/skills/github-settings/SKILL.md": {
+      "set": "github-settings",
+      "sha256": "ad0b692c80306bb82ad76dfca494706ff5a7c2562b61639653d3e17d3feadbd9"
+    },
+    ".claude/skills/handover/SKILL.md": {
+      "set": "kit",
+      "sha256": "47c17217dcc0c29cae105a48228a5d6164f8c4e6da14b069d202d525cc728d06"
+    },
+    ".claude/skills/iterate/SKILL.md": {
+      "set": "kit",
+      "sha256": "a3e24a8301f161ef6434a310ea63034d79b16bdc89d857cd84571d21939b63cb"
+    },
+    ".claude/skills/key-rotation/SKILL.md": {
+      "set": "secrets",
+      "sha256": "d1b9764c686f9f7424c053276fb320210f61a7674fdac44901585f027480f421"
+    },
+    ".claude/skills/plain-prose/SKILL.md": {
+      "set": "kit",
+      "sha256": "cd5c43255ba13d3a705b5c32ab60e463139df92dd9b8c45ebbde91b41c3cbe7e"
+    },
+    ".claude/skills/plan-review-loop/SKILL.md": {
+      "set": "kit",
+      "sha256": "917e62e551a5435e5eee89d43ea6ee667f3432e9f95283c1ee08aa9a0e155e83"
+    },
+    ".claude/skills/refine/SKILL.md": {
+      "set": "kit",
+      "sha256": "15d6f8edd4dcef16dbcebfbcc0ea9f872c7410de8d090142ae9c3b325935738c"
+    },
+    ".claude/skills/runbook/SKILL.md": {
+      "set": "kit",
+      "sha256": "b75ecff92a4dbcfeffa770034d718aae46f94f1d790e0eef39b0012d30c07102"
+    },
+    ".claude/skills/secret-scan/SKILL.md": {
+      "set": "secrets",
+      "sha256": "df341b8868abf067182b36efb05d50594692d6605c82d95ca05c8aa513c83b46"
+    },
+    ".claude/skills/security-checks/SKILL.md": {
+      "set": "security-checks",
+      "sha256": "e66e8f0fea4b8adb7e404d31b6b403c9b047c04ed38ad4ac0e56e8676025fcc6"
+    },
+    ".claude/skills/session-report/SKILL.md": {
+      "set": "kit",
+      "sha256": "06b54fb313df0c378e4ebaec09361588fd58141797d68eeeeaaba5cff4656c90"
+    },
+    ".claude/skills/session-report/anchors/anthropic-model-pricing.md": {
+      "set": "kit",
+      "sha256": "c7e1b42b32b1fa8702bbc85712cee8b70f03d00e0b919bd1ce703d1cbbc79139"
+    },
+    ".claude/skills/session-report/anchors/axify-deployment-frequency.md": {
+      "set": "kit",
+      "sha256": "7d908b0e2fd4be1d0fc7d98fb90b7b9028233dad4cdf832105549809955d13c6"
+    },
+    ".claude/skills/session-report/anchors/codacy-ai-review-cost.md": {
+      "set": "kit",
+      "sha256": "de6f90ffbb6216ec707f84f76a81dba7afb268fa615063cd29f109b2879d9412"
+    },
+    ".claude/skills/session-report/anchors/cost-per-merged-pr-2026.md": {
+      "set": "kit",
+      "sha256": "5f390e1148de0a092b8b310be6ef6574fdd06922d2dd7d03244e2fe087bc7394"
+    },
+    ".claude/skills/session-report/anchors/deviniti-devops-stats-2026.md": {
+      "set": "kit",
+      "sha256": "fd646e79575ec1371a814ec628f03d9b5f06d1ba1440959cd8b3756b52399d34"
+    },
+    ".claude/skills/session-report/anchors/dora-2026-vendor-summaries.md": {
+      "set": "kit",
+      "sha256": "ac7551678b5a03d785331d3b63e6a089efcec817df24721ff1d58635dcc9dce9"
+    },
+    ".claude/skills/session-report/anchors/insight-cost-to-merged-feature.md": {
+      "set": "kit",
+      "sha256": "282bbe930fb4e0a59629de2a90287681f8d35576c3bcc7520ff52421e62b4822"
+    },
+    ".claude/skills/session-report/anchors/kodus-dora-2026.md": {
+      "set": "kit",
+      "sha256": "8f5e8d96ac2233ce940b56ccb5208d81506ad26b455df7c44004e4d36b69c2db"
+    },
+    ".claude/skills/session-report/anchors/llmgateway-coding-cost-benchmark.md": {
+      "set": "kit",
+      "sha256": "70924333387b77b45985e9e92b546e2b151012161128a014e9bf45782c5a5601"
+    },
+    ".claude/skills/session-report/anchors/taskade-dora-metrics.md": {
+      "set": "kit",
+      "sha256": "f2dbc77724c030d3d55d9c2e004bd3f121aa226eab7be399de21ce673aaa065c"
+    },
+    ".claude/skills/tech-debt-audit/SKILL.md": {
+      "set": "kit",
+      "sha256": "ece88d55cf7eb8d06c5d59f991cfb2e1735ce49714e60a54f2fe44ffe2a42062"
+    },
+    ".claude/skills/tool-versions/SKILL.md": {
+      "set": "kit",
+      "sha256": "a8f6c42f43f1f77422c58961158e32a1fcc4c9876174e8094023debb58319028"
+    },
+    ".claude/skills/tool-versions/tool-versions.py": {
+      "set": "kit",
+      "sha256": "d5c25d1ee66cc7e1580ad0bd150c4633f4084627f4437d460d9334a618ad387f",
+      "executable": true
+    },
+    ".claude/skills/unblock/SKILL.md": {
+      "set": "kit",
+      "sha256": "a515dee42ec2527948de5c23e6d81e2102b0a57c1fefbd298ac29883ef4dda16"
+    },
+    ".claude/skills/wake/SKILL.md": {
+      "set": "kit",
+      "sha256": "f53465f050aa75f0ebdf413840cbd7fe593de82934884dc3e6f9bff5ce92debb"
+    },
+    ".claude/skills/watch/SKILL.md": {
+      "set": "kit",
+      "sha256": "e5c5c0ca44cc44a80f3397debaf429ca7582a6a548258482d1063efb3139508b"
+    },
+    ".claude/skills/wave-set/SKILL.md": {
+      "set": "kit",
+      "sha256": "4cf2ca98431d48ea1812d11f049f8fe7762aae0589668ac4298dfb0ea0a264bb"
+    },
+    ".editorconfig": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "4d23670711ef77273935536fe0f3404877a2ebcc15edb7fb374251cfb91b13ee"
+    },
+    ".githooks/pre-commit": {
+      "set": "kit",
+      "sha256": "ea3e3878e6d3bacfd90d855a26a21df9d936849975aea3c9c0169f9f71f2ab98",
+      "executable": true
+    },
+    ".githooks/pre-push": {
+      "set": "kit",
+      "sha256": "1c7d78a1a2162ef5d11455dd43d5b2e32c62bc2948018796aa4c3ad9f99c33d2",
+      "executable": true
+    },
+    ".githooks/secret-scan.sh": {
+      "set": "kit",
+      "sha256": "8e92065943454f111892183cc3c3cb06d2fd6671aa1612e53431e80ec25ea002",
+      "executable": true
+    },
+    ".github/dependabot.yml": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "8bdeab2189eab84fce704800b435d0dce5810be6bb865d9d5754eb5f9af0981b"
+    },
+    ".github/github-settings.jsonc": {
+      "kind": "once",
+      "set": "github-settings",
+      "sha256": "b5964f10e4a6116a8a23171d893ab1b73b02249511dd1d5784629807ab821d1c"
+    },
+    ".github/workflows/behaviour.yml": {
+      "set": "behaviour",
+      "sha256": "54641e44febd982a0dc8df0c3fbfc529ae0227bf0bf51f13001ada0550f5d56b"
+    },
+    ".github/workflows/check.yml": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "cf7d89e4f074cabea65618cafe2669873b2845feaff54c17b0abff991271b62a"
+    },
+    ".github/workflows/cloud-credentials.yml": {
+      "set": "aws",
+      "sha256": "196058c4ec475a8263118f807fa84ce2b31a75386c5309a09dc041282ad192ed"
+    },
+    ".github/workflows/codeql.yml": {
+      "set": "security-checks",
+      "sha256": "f1bc5f355bcc1ef5452407d00b09dc68c7f043cf16aae51011e337b528d9a08c"
+    },
+    ".github/workflows/deploy.yml": {
+      "set": "aws",
+      "sha256": "4e82ff1b6d72f472c001fd5742a2f9c7b9a33ab0bde2f44608e3b3d99bb9cb2f"
+    },
+    ".github/workflows/keepalive.yml": {
+      "set": "github-settings",
+      "sha256": "a96dc0ee2d7e5d18d6eb135b9ed75628118b03485f000da2ff42dd9007214cf2"
+    },
+    ".github/workflows/secret-scan.yml": {
+      "set": "secrets",
+      "sha256": "460d905d5aa44e4572b93733ebc565cd143eec7c66527ce3073b3e6269e7f3df"
+    },
+    ".github/workflows/secrets-register.yml": {
+      "set": "secrets",
+      "sha256": "8c6543c5c610cde25268daf7af386f4bb38f0f585ad07ce97b82a23d62a221bd"
+    },
+    ".github/workflows/security-checks.yml": {
+      "set": "security-checks",
+      "sha256": "6a9af3e8556cb5ecf7c7e43002bba91aafb0a6a1c45096082f7c911600622a91"
+    },
+    ".gitignore": {
+      "kind": "merge",
+      "by": "lines",
+      "sets": [
+        "kit",
+        "aws",
+        "behaviour"
+      ],
+      "created": true,
+      "claims": [
+        {
+          "line": "node_modules"
+        },
+        {
+          "line": "target/"
+        },
+        {
+          "line": ".DS_Store"
+        },
+        {
+          "line": ".env"
+        },
+        {
+          "line": "CLAUDE.local.md"
+        },
+        {
+          "line": ".claude/settings.local.json"
+        },
+        {
+          "line": ".claude/scheduled_tasks.lock"
+        },
+        {
+          "line": ".claude/worktrees/"
+        },
+        {
+          "line": "# The handover file of a public repository, session reports and security findings."
+        },
+        {
+          "line": "/private/"
+        },
+        {
+          "line": "cdk.out/"
+        }
+      ]
+    },
+    ".gitleaks.toml": {
+      "kind": "once",
+      "set": "secrets",
+      "sha256": "6a3fa0bc2b5dafe99de2ef818e7225034f2b3d4e711c3e9163656ceb0328c566"
+    },
+    ".gitleaksignore": {
+      "kind": "once",
+      "set": "secrets",
+      "sha256": "0d015ef5a39f4edc749a1e0bf07adfc973e3d3eeae72227ff554f59f52dec0cb"
+    },
+    ".npmrc": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "d966c798b35150aee691113e99817c59173fd6357ceb33c502156b2f8e879775"
+    },
+    ".nvmrc": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    "AWS_ACCOUNT.md": {
+      "kind": "once",
+      "set": "aws",
+      "sha256": "2a848f52c0059623c82155f4cfdeca086cfed21a05bef064a2bda18bbc4f3610"
+    },
+    "CLAUDE.md": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "158d48f53fed7b424bc764eff339ed8902ac74ed1a5a516db2c98d27b7a0bcd2"
+    },
+    "INTENT.md": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "2e3593acf02410011e80c5b76ab2cec715d069a0ff7d204940a0287035c38564"
+    },
+    "NEXT.md": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "51a4f410d906fd659f1af3a5d85b1056653f8e1bf2604cb1bd5b651762ea734c"
+    },
+    "SECURITY.md": {
+      "kind": "once",
+      "set": "security-checks",
+      "sha256": "a14c2a9b0a489499444e593e553271fe1c41bb193234faefbe9e74b28fa594d8"
+    },
+    "behaviour/accessibility.behaviour.js": {
+      "set": "accessibility",
+      "sha256": "dfbdd27e72d3ac23780f912435c755b2d87300e93394d783d46f58c1bf51ce6c"
+    },
+    "behaviour/accessibility/by-hand.js": {
+      "kind": "once",
+      "set": "accessibility",
+      "sha256": "7bba54a71c2deaf5d368db5bb7c974398abcbffa398463c866ac070c634b53a8"
+    },
+    "behaviour/accessibility/settings.js": {
+      "kind": "once",
+      "set": "accessibility",
+      "sha256": "575beffe40f6e4aa58c9a1606e601a0a2ce3d3cdf28cac15180b6e940cb2f606"
+    },
+    "behaviour/contact.behaviour.js": {
+      "kind": "once",
+      "set": "behaviour",
+      "sha256": "15fcfbc85c85adfd7002b98234d1556d44df54dd1f035aa85dfa77008e6bf657"
+    },
+    "behaviour/lib/accessibility-by-hand.js": {
+      "set": "accessibility",
+      "sha256": "8636816245848a499a0488fdba551e67469dd29ad30e96294687c980952f6a5e"
+    },
+    "behaviour/lib/accessibility-criteria.js": {
+      "set": "accessibility",
+      "sha256": "a6dc686b8eb7d256fe4e091336f4c10a78f374a3f1a0a0f62fdd982866f4d9f8"
+    },
+    "behaviour/lib/accessibility-page.js": {
+      "set": "accessibility",
+      "sha256": "2fc91187b192cea42e52d2327c0ba400dba195b7497a7b69c13a79bf704bff5c"
+    },
+    "behaviour/lib/accessibility-statement.js": {
+      "set": "accessibility",
+      "sha256": "333287b0e35ef6109b7e19dd79f1f1cca809f1826e5d25e6d702eccece441a9d"
+    },
+    "behaviour/lib/accessibility.js": {
+      "set": "accessibility",
+      "sha256": "c86521469373a179395a312ea247126258b22b160b3d436fa00bc50cf56da4a8"
+    },
+    "behaviour/lib/reader-view.js": {
+      "set": "behaviour",
+      "sha256": "5157c848477fcfded921d506a7677480e016d41c714883e510e21fea69b804d6"
+    },
+    "behaviour/lib/steps.js": {
+      "set": "behaviour",
+      "sha256": "b990cfd481aee6505f62b4d677d3eb69075747bfb82a2ff80a71605cbd3218d4"
+    },
+    "behaviour/settings.js": {
+      "kind": "once",
+      "set": "behaviour",
+      "sha256": "d45ea0a05bf2fae918a21b76d43324c0127fa4533beed27e0afc630b0dd9dbe2"
+    },
+    "behaviour/steps/contact.js": {
+      "kind": "once",
+      "set": "behaviour",
+      "sha256": "d1b55a1fd3d2301c0c6dcfbd162a2f68be83c895d851df4c2d22f0c564d3a217"
+    },
+    "bin/aws-prove": {
+      "set": "aws",
+      "sha256": "36b86953e4ba8a3a17d3e96a14cb305de7b4b5514c288de63fa8a92eb6c18f64",
+      "executable": true
+    },
+    "bin/aws-remove": {
+      "set": "aws",
+      "sha256": "520c7a8238f09ccf8b83649cfbcc54c64da5509616c293fd6d62029da07cc609",
+      "executable": true
+    },
+    "bin/aws-setup": {
+      "set": "aws",
+      "sha256": "da10469867fc62953e7710bf24110158408ee8e96d13fa4ec90d112e8dd54f70",
+      "executable": true
+    },
+    "bin/board": {
+      "set": "kit",
+      "sha256": "91e674df4fc6d55a3faa0bcc1fcd993638690563636f87f53cbee0be584d4302",
+      "executable": true
+    },
+    "bin/cdk": {
+      "set": "aws",
+      "sha256": "af2f113820258367a8aac08a45e7c432975977efac1f34529bf41164b78311ad",
+      "executable": true
+    },
+    "bin/github-settings": {
+      "set": "github-settings",
+      "sha256": "1446f822af0ddae0e8c97c98ec078399977f41d89e485cd12af9fd588f792ebf",
+      "executable": true
+    },
+    "bin/in": {
+      "set": "kit",
+      "sha256": "86305e3477067958728977e926ac53cdf21682b88c6a7f69ce6c35180229df22",
+      "executable": true
+    },
+    "bin/intent": {
+      "set": "kit",
+      "sha256": "229ba869b96dcc44b7263497c4f041346a57b9a6a8a5c5fd2f8f07df68610f02",
+      "executable": true
+    },
+    "bin/measure": {
+      "set": "kit",
+      "sha256": "cc2c7ec103acc08cda151605a3ba1fe8fefd03e2fcfb07d209c2c8efd37fd628",
+      "executable": true
+    },
+    "bin/paths": {
+      "set": "kit",
+      "sha256": "f853f4508bae4eff36299e416cb0be62f79b4dc5d826a15da9e33148156ea72a",
+      "executable": true
+    },
+    "bin/secrets": {
+      "set": "secrets",
+      "sha256": "f920b222418dc32f6f69c6dd1352af3ab22ee5f670fe04de2871a47d1b9c3fe9",
+      "executable": true
+    },
+    "bin/security-checks": {
+      "set": "security-checks",
+      "sha256": "f63a329e968984e4aa2a11e5d3f0e8fb3654a8a20b04cc153c5958a64b2e8c92",
+      "executable": true
+    },
+    "bin/state": {
+      "set": "kit",
+      "sha256": "e435869024af0d8e206a88f5d5e5ea142ac48e41d6d933295e53232ab50bceca",
+      "executable": true
+    },
+    "bin/watch-ci": {
+      "set": "kit",
+      "sha256": "6fec39640f6510632974b900aa88e2c5d97886dcd943da5d04c5c2d6325addfc",
+      "executable": true
+    },
+    "bin/worktree-add": {
+      "set": "kit",
+      "sha256": "820f84f07c84146670ccdcb3de8cb7fd8aca07a9e2d91bc30b1a8981f805b31e",
+      "executable": true
+    },
+    "ccode": {
+      "set": "kit",
+      "sha256": "def8801c095a6b3ff35f0b5bfaf3d3ab3d347e0e919548f94ce7d3ba1f2ae2bc",
+      "executable": true
+    },
+    "cdk.json": {
+      "set": "aws",
+      "sha256": "0577a28118e48bec6db2a29e21d19f8ad3f66c20d67bae984c6fc27e6597d6ed"
+    },
+    "docs/SECRETS.md": {
+      "set": "secrets",
+      "sha256": "efb565739d592883d5c726141ca3d1fcf6af92d62231aead88c6ca532b039ea4"
+    },
+    "infra/bin/app.mjs": {
+      "set": "aws",
+      "sha256": "e5d05a4aa73357de02c7dd02a870bb861b615445420dd12010358bfd189181ea",
+      "executable": true
+    },
+    "infra/bin/names.mjs": {
+      "set": "aws",
+      "sha256": "3b550429e117c83ff250a9ea5d98e0f5784f71bc92734176c8c33cd264665db5",
+      "executable": true
+    },
+    "infra/functions/hello/index.mjs": {
+      "kind": "once",
+      "set": "aws",
+      "sha256": "634264e4a0b3313be6c63210e2d6d38353c2cc7efa15df3c8b0ea79602dd9c57"
+    },
+    "infra/iam/cloud-worker.json": {
+      "set": "aws",
+      "sha256": "3f8a562afba3b5c4f80877ffd28b4e99df4d69193789fbe1e666edbf7ff42a91"
+    },
+    "infra/iam/deploy.json": {
+      "set": "aws",
+      "sha256": "cca8a6829f189602ecf713f24b821453e103e44fb60481f8713ff21cde795627"
+    },
+    "infra/iam/trust-main.json": {
+      "set": "aws",
+      "sha256": "c9fe957b3bbc71337ac59d2e0e6e7ec44d23a6677dd6f7b536c158a747b3edfc"
+    },
+    "infra/lib/names.mjs": {
+      "set": "aws",
+      "sha256": "c74a8c3ee398ac9efa9cbae8fa199ed61ec04c5aa13ff3802ef40beed7e325d2"
+    },
+    "infra/lib/proof.mjs": {
+      "set": "aws",
+      "sha256": "8d9ebfe0deaf59ad5ce22a312ba64203841c9ca3866c215630f6cb9aeca37eea"
+    },
+    "infra/lib/rules.mjs": {
+      "set": "aws",
+      "sha256": "18dc9683cae49e074fb96949e7820b4cf81ae57b6922d905123620668c52d4cc"
+    },
+    "infra/lib/stacks.mjs": {
+      "set": "aws",
+      "sha256": "91524efdcfcdd525f84813b5bf9f88deef703354b7efb34d15e83ea40aa2c57d"
+    },
+    "infra/stacks/hello.mjs": {
+      "kind": "once",
+      "set": "aws",
+      "sha256": "c652bc5965ebf7f6707f43a37dda1805f9b354ffc7fbc9af850a6135d98aa86c"
+    },
+    "lib/aws.sh": {
+      "set": "aws",
+      "sha256": "39d3a64ef07ae1d4076cc709aa43c7e8e49cb40304f78743168547df36586dab"
+    },
+    "lib/board/build.mjs": {
+      "set": "kit",
+      "sha256": "ddeece60c761006ec303b1e33d14fb34cb8b7205894d496b3d3ba23dd52b0474"
+    },
+    "lib/board/data.mjs": {
+      "set": "kit",
+      "sha256": "f97a037ca8fba1f04150bba739b70404a6a709a1962a83b866b8ebfa2cf47997"
+    },
+    "lib/board/dialog.mjs": {
+      "set": "kit",
+      "sha256": "ab6be3f5b271eb5a1e1409769f52e96b9c46a05c8269398fbebf31d9a6ab01e0"
+    },
+    "lib/board/dom.mjs": {
+      "set": "kit",
+      "sha256": "0840d1a146fed8e3b329a2660e1adec21a144966bdd60d11254e765aed4b204d"
+    },
+    "lib/board/page.css": {
+      "set": "kit",
+      "sha256": "0fe5dd8ded834d2977b70777542052f43226cc00366fae60452f96293731a79a"
+    },
+    "lib/board/page.html": {
+      "set": "kit",
+      "sha256": "7e2a89df1f60d77956505d3eb5c341976ed8862c9ca7c88ae439347c8fcd3258"
+    },
+    "lib/board/render.mjs": {
+      "set": "kit",
+      "sha256": "d821546b5efbc353e78efb9841c647f33b0411d73f5b38fbb43f57c4dd884335"
+    },
+    "lib/board/screens.mjs": {
+      "set": "kit",
+      "sha256": "7a73b8a527246bf14afe626e368859e76c4575b06dd45052d234248d64cae121"
+    },
+    "lib/board/send.mjs": {
+      "set": "kit",
+      "sha256": "25650dfab8b3f0f7727a7efc2fe43be02081375375e8b0b61faa1c620b510303"
+    },
+    "lib/board/serve.mjs": {
+      "set": "kit",
+      "sha256": "2732afb2830a9bc90513e7ba0ec87e2039edd2d6f4d56e81e71a2ddcf811a227"
+    },
+    "lib/documents/checked.mjs": {
+      "set": "kit",
+      "sha256": "6698b1dcd554dfe48f44ad3ec8e820afeca50056cf5ff3193282c072efc06b9a"
+    },
+    "lib/github-settings/gh.mjs": {
+      "set": "github-settings",
+      "sha256": "9d0e9dc0d63aa9f5826d74b669c8eb2ad1b258c94828c771832f20eb265e33d7"
+    },
+    "lib/github-settings/plan.mjs": {
+      "set": "github-settings",
+      "sha256": "4d99b60ebbd64995e570a0bf95ad269e750cbb4bd7e8bb33f00c60b6f05014fe"
+    },
+    "lib/github-settings/target.mjs": {
+      "set": "github-settings",
+      "sha256": "37ad02c3be99f5c7f3f745cd951309675324e0fe16c8a328a144521f58391f0b"
+    },
+    "lib/github-settings/workflows.mjs": {
+      "set": "github-settings",
+      "sha256": "0c091f78d65d3945232fb7db6a327551d6e332b826f347d99e0c808955bcb5e2"
+    },
+    "lib/intent/intent.mjs": {
+      "set": "kit",
+      "sha256": "559f3915f81a53a128af28f716977fa7d5107856dba7ef61c155d2d1ee8cab5f"
+    },
+    "lib/intent/machine.mjs": {
+      "set": "kit",
+      "sha256": "6e224acc2dd719129585a19b4cd496b86feb0afa7dfb3800fb634695b7ee5ede"
+    },
+    "lib/intent/size.mjs": {
+      "set": "kit",
+      "sha256": "ae07636d7add94ff51a787c99ba32e2a0baaea06f78cf08e7e8cc6a4f0ea84cd"
+    },
+    "lib/measure/ci.mjs": {
+      "set": "kit",
+      "sha256": "12e34a45d2c2d1630a2720f6ca50a3a263342b3d4c6f144963ab8d6063d9303e"
+    },
+    "lib/measure/documents.mjs": {
+      "set": "kit",
+      "sha256": "1c668a67e81149ad95434980894d4707ea048dfd218ffcf76e1dc66af03379bc"
+    },
+    "lib/measure/findings.mjs": {
+      "set": "kit",
+      "sha256": "1693576117e7d3e6d8daf727d0ece4deedd22e6c13700d880cc24a9dfe3c035d"
+    },
+    "lib/measure/git.mjs": {
+      "set": "kit",
+      "sha256": "56a1296dc348700d0e7474d9003d678cd5a007145b9c8745ebb9c088abf79ce8"
+    },
+    "lib/measure/measure.mjs": {
+      "set": "kit",
+      "sha256": "cd0cd6900ac55ff914cccd15619a390885f8d79d3639c16d57cf03d84a427fd4"
+    },
+    "lib/measure/numbers.mjs": {
+      "set": "kit",
+      "sha256": "ec8361e36a75a79b5102df451d90a1a504c9a55acc942a5b9cec571182b24e1e"
+    },
+    "lib/measure/rows.mjs": {
+      "set": "kit",
+      "sha256": "19d1cac156d0981e9a0041c7a874b6b051da609293a7d115b72961ef49ada51a"
+    },
+    "lib/measure/sources.mjs": {
+      "set": "kit",
+      "sha256": "c89d582063f39cce2359a83035468f3c2a4d95797c91773ac412d1d5af31cfd4"
+    },
+    "lib/measure/transcripts.mjs": {
+      "set": "kit",
+      "sha256": "8ceb14e8a363a47cbc9137738f8a5cc9eff5aa3b59b9232bffbab24c9c2962a6"
+    },
+    "lib/measure/wave-sets.mjs": {
+      "set": "kit",
+      "sha256": "634257d7ee7f7e9b9c99051f6858fcd5f4d07477d4dfdead1e87106a80e7453a"
+    },
+    "lib/measure/workers.mjs": {
+      "set": "kit",
+      "sha256": "3ec8d95fae0472ca7d306fb3220e3e687f91d8f7fb6c64b0b0e6025532bebe02"
+    },
+    "lib/paths.mjs": {
+      "set": "kit",
+      "sha256": "6dbb60f736a99c72a5a1379bf5d0b067eba465b1264f1c742d61e24c63317260"
+    },
+    "lib/pools.sh": {
+      "set": "kit",
+      "sha256": "a13909cf839c6f1534540201a759c47a6fb51cad7b59ed057a3c5a0ae80dfa6e"
+    },
+    "lib/programs/aws-prove.mjs": {
+      "set": "aws",
+      "sha256": "8aa95e7684cd5f11b3621f8e386ddfb95da30087f4efd29a28ab85e0b84bb29b"
+    },
+    "lib/programs/board.mjs": {
+      "set": "kit",
+      "sha256": "0d05f69600ed4f7de5e32c742e5965e525e92bb7d3692f32099dba2899ce0641"
+    },
+    "lib/programs/github-settings.mjs": {
+      "set": "github-settings",
+      "sha256": "4167dceaab82a3a8511b71ad68e311d2171f6cdcaefad0171f0aa0bb8a3a0283"
+    },
+    "lib/programs/in.mjs": {
+      "set": "kit",
+      "sha256": "aeef697942dc59a5db9645b3a22424e0daad05dc42d97b479e6dae863c24b281"
+    },
+    "lib/programs/intent.mjs": {
+      "set": "kit",
+      "sha256": "0b954599ba4a84b0a64ee7176dd248260a78334408ea9593899de1650cf87cbd"
+    },
+    "lib/programs/measure.mjs": {
+      "set": "kit",
+      "sha256": "13d7378a60485a8af23c9ae49d504a38e2d47b34d2403151cd6f8fffbe5bba1c"
+    },
+    "lib/programs/paths.mjs": {
+      "set": "kit",
+      "sha256": "8308db6b6345b97c0f3954b4db91ab37065a967d6af2ccf5e2d15d2667ea7f21"
+    },
+    "lib/programs/state.mjs": {
+      "set": "kit",
+      "sha256": "5e69a13286792acd00c58d5468d6058789ae3c1df466f4f1cc2315a948ab98b1"
+    },
+    "lib/repositories.mjs": {
+      "set": "kit",
+      "sha256": "9c33b91eb6697a2a3ef48d217023ae2284c77abfbcfbcdc491421571a6b2c09c"
+    },
+    "lib/secrets/allowed.mjs": {
+      "set": "secrets",
+      "sha256": "0ac31cb2d071dcd9aa64277bdc22d3e775b852ab3b820065c9432f105f5dea06"
+    },
+    "lib/secrets/issues.mjs": {
+      "set": "secrets",
+      "sha256": "2e0a23e5942f7b2b15963088005cc243de0b982d7d9e234270117904f1f56c92"
+    },
+    "lib/secrets/program.mjs": {
+      "set": "secrets",
+      "sha256": "b8263246db9338d9f12bc943f1730f7e451a1ba1983ed974f11c94e6082e28ee"
+    },
+    "lib/secrets/register.mjs": {
+      "set": "secrets",
+      "sha256": "d8892eb92896355670d634bfa957ba78eb75d2cc908840dac52ee0db89766c3d"
+    },
+    "lib/secrets/workflows.mjs": {
+      "set": "secrets",
+      "sha256": "da2ad33f760e1948943f82778f0c46d16a47ef70121ac44cf8c6b54e050caef8"
+    },
+    "lib/security-checks/code.mjs": {
+      "set": "security-checks",
+      "sha256": "47f3fdc961cd2399f29a8beb0b3d8be88ddfe66bd839179ff35ae504e04164ff"
+    },
+    "lib/security-checks/dependencies.mjs": {
+      "set": "security-checks",
+      "sha256": "159e2165dbc1f381dc52a305437e4d41a1015e6f6f8c1a4ea2d3f8e1b4631857"
+    },
+    "lib/security-checks/personal.mjs": {
+      "set": "security-checks",
+      "sha256": "8a3c26ce23b977a8255d77add531b9bd8e4077760e829524f93ce97493b04c9c"
+    },
+    "lib/security-checks/program.mjs": {
+      "set": "security-checks",
+      "sha256": "40c1a485064ac5486058d806344469dec2cd4cb684288b2dcf056a18a3b31a57"
+    },
+    "lib/security-checks/workflows.mjs": {
+      "set": "security-checks",
+      "sha256": "922fc2602a8ed160d85235994c705d9abd7cf62938637feb5cbd0b8c91477e2a"
+    },
+    "lib/security-checks/yaml.mjs": {
+      "set": "security-checks",
+      "sha256": "5cebb279ec4e448d1f751433cdb7e5f34e6b5ea08ff0b61d5daf5f1c03bf27f3"
+    },
+    "lib/state/board.mjs": {
+      "set": "kit",
+      "sha256": "fd2a683b2245d1041dfea375b630407fbf2548ed92c9437fd5ac3d4f79df7758"
+    },
+    "lib/state/checkout.mjs": {
+      "set": "kit",
+      "sha256": "632687a7c63aafc9bb2223000f470434231e439020ce230501cb2f918335b8c9"
+    },
+    "lib/state/command-list.mjs": {
+      "set": "kit",
+      "sha256": "fe615087498e8e1766dae12144c06177599fc554c29f03adab51332ce3b9e6e7"
+    },
+    "lib/state/commands.mjs": {
+      "set": "kit",
+      "sha256": "8f69159bea331d6f29d102478db001c300a18d7ee4a0d28594e00322868e5bc6"
+    },
+    "lib/state/deployments.mjs": {
+      "set": "kit",
+      "sha256": "09ac17587d2600a306d6f3974c85f565be60c14934425792fbc33feac66204fc"
+    },
+    "lib/state/github.mjs": {
+      "set": "kit",
+      "sha256": "913d256886fb629460a4a4ba4c1250ced61af0b1b7435aae95f0691b0c11e56d"
+    },
+    "lib/state/handover.mjs": {
+      "set": "kit",
+      "sha256": "c574f4307791c8fae93d69cee4b308ae924cc3f3203fcec4e2e9b2cf11261d2c"
+    },
+    "lib/state/pushes.mjs": {
+      "set": "kit",
+      "sha256": "563b274830c3ebc9d6047cfd2088ecfa66c2dca64412930831727426efbce91b"
+    },
+    "lib/state/reading.mjs": {
+      "set": "kit",
+      "sha256": "2a64761c7abb1bea907daf34e1cf1df4a7e6662a0635134586ec07078db90e8a"
+    },
+    "lib/state/run.mjs": {
+      "set": "kit",
+      "sha256": "2822e0c811139e4f7173f585277cdfd86dd04d01c9cc187e7b23bc490b253e01"
+    },
+    "lib/state/sent.mjs": {
+      "set": "kit",
+      "sha256": "87bc1c55eb676ef537e7b81c5f5f361371e2be321c32c110c3bc7927e855e49f"
+    },
+    "lib/state/state.mjs": {
+      "set": "kit",
+      "sha256": "b419167230c644c5557457126d80558e3d6862c26c45d570c8035b79aede5d2d"
+    },
+    "lib/state/tick.mjs": {
+      "set": "kit",
+      "sha256": "e860767a4354776e8f415a0c473f02441ec18f0ed5f1428e0d64df36746da116"
+    },
+    "lib/state/views.mjs": {
+      "set": "kit",
+      "sha256": "59acbab65210bb90bf4ff1bf6717161377c868e69831c9417ad0a641004242ec"
+    },
+    "lib/state/workers.mjs": {
+      "set": "kit",
+      "sha256": "6afb2482e9f828f805ef2c67f9e08959d2180e660f5d21ca408dd5cf18f512dc"
+    },
+    "measures/limits.toml": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "84e5103854b89ad76c89cea0c801dd384038e1dadf2b55a7b3c8a0f9e3041777"
+    },
+    "package.json": {
+      "kind": "merge",
+      "by": "keys",
+      "sets": [
+        "kit",
+        "behaviour",
+        "accessibility"
+      ],
+      "created": true,
+      "claims": [
+        {
+          "key": [
+            "scripts",
+            "test:kit"
+          ],
+          "value": "node --test \"test/kit/*.test.mjs\" \".claude/hooks/*.test.mjs\""
+        },
+        {
+          "key": [
+            "engines",
+            "node"
+          ],
+          "value": ">=24.0.0"
+        },
+        {
+          "key": [
+            "type"
+          ],
+          "value": "module"
+        },
+        {
+          "key": [
+            "scripts",
+            "test:behaviour"
+          ],
+          "value": "npx playwright test --config playwright.config.js"
+        },
+        {
+          "key": [
+            "devDependencies",
+            "@playwright/test"
+          ],
+          "value": "^1.60.0"
+        },
+        {
+          "key": [
+            "devDependencies",
+            "@axe-core/playwright"
+          ],
+          "value": "^4.14.1"
+        }
+      ]
+    },
+    "playwright.config.js": {
+      "set": "behaviour",
+      "sha256": "f8be7bd8a986559045b71481190439475af0494681f8f01153708b16c9c264ea"
+    },
+    "repositories.toml": {
+      "kind": "once",
+      "set": "kit",
+      "sha256": "b377f82a00f43fb6731cf1e0bea1c503062d26a1bf39da43ae6ea86dbccff279"
+    },
+    "scripts/accessibility.mjs": {
+      "set": "accessibility",
+      "sha256": "89c1ccb223ced2e28ed26b9b8333e822eac5788fc07dc40301edd2675f4ed02f",
+      "executable": true
+    },
+    "scripts/behaviour-shard.mjs": {
+      "set": "behaviour",
+      "sha256": "c45a61e099a66474eab8555433f323ef7ab55736d6cd0dad716728a58ef83cd6",
+      "executable": true
+    },
+    "secrets.toml": {
+      "kind": "once",
+      "set": "secrets",
+      "sha256": "90cd6bcc83f6f01faabfbe029652304bd78db3ba69dd9bff383bd978a18e4d60"
+    },
+    "security-checks.json": {
+      "kind": "once",
+      "set": "security-checks",
+      "sha256": "2eead64845a5f93f699c832d40a693ba33b53bbbc0eb75c3a356ed8a2d6bf68f"
+    },
+    "site/index.html": {
+      "kind": "once",
+      "set": "behaviour",
+      "sha256": "6aae387eb7f943a9f2a28abf83bf554da73ac94ac73264ee9448d944d79ec509"
+    },
+    "site/server.js": {
+      "kind": "once",
+      "set": "behaviour",
+      "sha256": "becde89f489648aee52753286b6069ba4fcf86ba66564d37f789c7382f5be9d3"
+    },
+    "test/kit/aws-rules.test.mjs": {
+      "set": "aws",
+      "sha256": "d406474fe7dc1bbe50fba41e9c73cb6b1ee3b7c48fa241b371b00f6c215a17d2"
+    },
+    "test/kit/aws-setup.test.mjs": {
+      "set": "aws",
+      "sha256": "32f312b8b7ab0a0077256f56a9f2c1858dfd9758e444efa838a95dbf61f60e9d"
+    },
+    "test/kit/aws-stacks.test.mjs": {
+      "set": "aws",
+      "sha256": "9cf5ea389d45485a07781bb322039391b3a612a237fc22e88551795d301bee94"
+    },
+    "test/kit/aws-world.mjs": {
+      "set": "aws",
+      "sha256": "cdad11122ea678b19b7499079ab50c3b5cbf0bbf0f6e92c2811c586fc53ff6ea"
+    },
+    "test/kit/board-screens.test.mjs": {
+      "set": "kit",
+      "sha256": "ec3df136ad43ebab619b8cbf16e9569d07e890a95af4a40c5c24f716e56e80df"
+    },
+    "test/kit/board-send.test.mjs": {
+      "set": "kit",
+      "sha256": "ccd3ca30cbf705cd0acf96f6fbf43875a37f4390bdd98246d7d935bb323e7e74"
+    },
+    "test/kit/board.test.mjs": {
+      "set": "kit",
+      "sha256": "82f489851419a157a5de9d904d1b2fbfef91d47b2eadb565818b0c1a3b4eb3bc"
+    },
+    "test/kit/githooks.test.mjs": {
+      "set": "kit",
+      "sha256": "ffdcdb64ce87888298c9edfc8e6ae7a9c8de45cbbbd35dea1d1a62424da79f26"
+    },
+    "test/kit/guard-push.test.mjs": {
+      "set": "kit",
+      "sha256": "9370d569caa5e67e25b5344dc5fb5f54b427f283c5b6cf186c0522c39f3fae69"
+    },
+    "test/kit/intent-size.test.mjs": {
+      "set": "kit",
+      "sha256": "b5cc470c294621fb552fc14937a863f2de0a6997ca04b1611a1d13ac41db668c"
+    },
+    "test/kit/intent.test.mjs": {
+      "set": "kit",
+      "sha256": "ebdcd7027e5904b4742905fd428c8bc4e86759c54eed2ea04e7bd14c926247b4"
+    },
+    "test/kit/lists.test.mjs": {
+      "set": "kit",
+      "sha256": "012c415d60ed620631a979c4d87ef2b81cfd549871775352bb947cf077e43131"
+    },
+    "test/kit/measure.test.mjs": {
+      "set": "kit",
+      "sha256": "5a9530a36d9e0c7c8a79b1612e8f24a36480518940b6b440890508fb514c3b2c"
+    },
+    "test/kit/next-shape.test.mjs": {
+      "set": "kit",
+      "sha256": "1f6c0dccc69b469bf20d1277951575a3c263d1f0b2ab282413cc39908c1b2035"
+    },
+    "test/kit/paths.test.mjs": {
+      "set": "kit",
+      "sha256": "bd6ee483e5baae8b9ce204cd00627843755aafbdfe3a3878fbe3b938f012cec3"
+    },
+    "test/kit/repositories.test.mjs": {
+      "set": "kit",
+      "sha256": "460d78c420f543f371a1fe2023372acc632d15260afee126933122e452d4aca1"
+    },
+    "test/kit/skills.test.mjs": {
+      "set": "kit",
+      "sha256": "769cdde061562fd702d0fb163ddc268bc1fe1509ffba1be725dea2a9a5b224b4"
+    },
+    "test/kit/state-parsers.test.mjs": {
+      "set": "kit",
+      "sha256": "e4a206132455a2d9297db83f0359836e5490d2f0e5565bf7b0d7b808aa4a06a4"
+    },
+    "test/kit/state.test.mjs": {
+      "set": "kit",
+      "sha256": "b18a6bd0c2269c49aad1c88b61399303857b7642a73f58ddf145083cc70fbc7a"
+    }
+  }
+}
