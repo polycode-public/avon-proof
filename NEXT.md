@@ -18,6 +18,10 @@ The five sections say what carries a row to its end. **In flight**: a branch, a 
 
 ## Human-driven
 
+- [ ] **LAW2. Search the trade mark registers for the name.** Search "Bat & Rally" and "Bat and Rally" at https://www.gov.uk/search-for-trademark, and tell the session whether the name can stay. A new name is a small change. **Source**: PLAN_BAT_AND_RALLY.md LAW1. **Owner**: Operator. **Repository**: supervisor.
+- [ ] **REPO1. Make the repository public.** At https://github.com/polycode-public/avon-proof/settings choose **Change visibility**. The scan of the whole history on 2026-12-29 found no secret. Each commit shows its author's mail address. **Source**: PLAN_BAT_AND_RALLY.md. **Owner**: Operator. **Repository**: supervisor.
+- [ ] **ACC1. Give a contact for accessibility problems, and do the checks by hand.** The contact goes in `behaviour/accessibility/settings.js`. `node scripts/accessibility.mjs open` lists the checks. **Source**: PLAN_BAT_AND_RALLY.md GAME3. **Owner**: Operator. **Repository**: supervisor.
+
 ## Blocked
 
 ## Discipline
