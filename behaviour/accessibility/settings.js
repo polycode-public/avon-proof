@@ -6,7 +6,7 @@
 export default {
   // The pages to check, as addresses relative to the base address. The pages of each journey in behaviour/steps/ are
   // checked too, after each step. So a page that a journey visits does not need a line here.
-  pages: ["./", "./about.html"],
+  pages: ["./", "./about.html", "./accessibility.html"],
 
   // The journeys that the accessibility checks do not repeat, by their name, such as "contact: send a message".
   // Use it for a journey that must not run two times on a live address. The statement names each one.
@@ -23,7 +23,7 @@ export default {
     website: "Bat & Rally",
     organisation: "Polycode Limited",
     // How a person reports a problem. A person of the project fills this: at least one of the three.
-    contact: { email: "", phone: "", page: "" },
+    contact: { email: "", phone: "", page: "https://github.com/polycode-public/avon-proof/issues" },
     // In how many days you answer. Leave 0 when you cannot promise it.
     answerDays: 0,
   },
