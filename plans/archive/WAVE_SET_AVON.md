@@ -6,7 +6,7 @@
 
 ## Status
 
-set branch gated, approved 2026-12-29
+on main 6abf7b6, live and proved 2026-12-29
 
 ## Goal
 
@@ -27,7 +27,7 @@ A visitor plays a whole game on the live site, by keyboard and by touch. One pus
 | game | GAME1, GAME2, GAME3 | Opus | site/, behaviour/, test/site/ |
 | law | LAW1 | Opus | LICENSE, site/public/about.html, test/site/names.test.mjs, behaviour/ |
 
-State: gated e9d85a8
+State: landed e9d85a8
 
 ## Gates
 
