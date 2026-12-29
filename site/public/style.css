@@ -26,10 +26,16 @@ body {
   font: 1.125rem/1.5 ui-rounded, system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
-main {
+main,
+footer {
   max-width: 52rem;
   margin: 0 auto;
   padding: 1rem;
+}
+footer a {
+  display: inline-block;
+  margin-right: 1.5rem;
+  padding: 0.25rem 0;
 }
 a {
   color: var(--link);
@@ -61,7 +67,8 @@ ul {
   margin: 0.5rem 0;
 }
 /* The page is as wide as the height of the screen allows, so that the court and the button show together. */
-main {
+main,
+footer {
   max-width: clamp(20rem, calc((100vh - 15rem) * 4 / 3), 52rem);
 }
 .scores,
