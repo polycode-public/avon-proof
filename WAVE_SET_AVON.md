@@ -6,7 +6,7 @@
 
 ## Status
 
-approved 2026-12-29
+building wave 1, approved 2026-12-29
 
 ## Goal
 
@@ -27,7 +27,7 @@ A visitor plays a whole game on the live site, by keyboard and by touch. One pus
 | game | GAME1, GAME2, GAME3 | Opus | site/, behaviour/, test/site/ |
 | law | LAW1 | Opus | LICENSE, site/public/about.html, test/site/names.test.mjs, behaviour/ |
 
-State: pending
+State: building, GAME1 landed 11d5f25 on claude/avon-w01
 
 ## Gates
 
