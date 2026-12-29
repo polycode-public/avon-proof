@@ -87,5 +87,7 @@
 
 ## npm scripts
 
+- `npm run test`: `node --test "test/kit/*.test.mjs" ".claude/hooks/*.test.mjs" "test/site/*.test.mjs"`
 - `npm run test:kit`: `node --test "test/kit/*.test.mjs" ".claude/hooks/*.test.mjs"`
+- `npm run test:site`: `node --test "test/site/*.test.mjs"`
 - `npm run test:behaviour`: `npx playwright test --config playwright.config.js`

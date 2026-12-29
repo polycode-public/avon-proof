@@ -6,7 +6,7 @@
 export default {
   // The pages to check, as addresses relative to the base address. The pages of each journey in behaviour/steps/ are
   // checked too, after each step. So a page that a journey visits does not need a line here.
-  pages: ["./"],
+  pages: ["./", "./about.html"],
 
   // The journeys that the accessibility checks do not repeat, by their name, such as "contact: send a message".
   // Use it for a journey that must not run two times on a live address. The statement names each one.

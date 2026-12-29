@@ -18,12 +18,17 @@ export const playByKeyboard = [
     },
   },
   {
-    name: "Start, and return the first ball",
+    name: "Start, turn the sound on and return the first ball",
     run: async (page) => {
       const start = page.getByRole("button", { name: "Start" });
       for (let presses = 0; presses < 5 && !(await start.evaluate((element) => element === document.activeElement)); presses++) await page.keyboard.press("Tab");
       await expect(start).toBeFocused();
       await page.keyboard.press("Enter");
+      // The game goes on while the visitor turns the sound on.
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("button", { name: "Sound" })).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("Shift+Tab");
       await expect(page.locator("#longest")).not.toHaveText("0", LONG);
     },
   },

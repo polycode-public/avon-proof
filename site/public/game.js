@@ -5,6 +5,7 @@
 
 import { courtOf } from "./court.js";
 import { COURT, newGame, step } from "./rules.js";
+import { soundsOf } from "./sound.js";
 
 const KEYS = new Map([
   ["ArrowUp", -1],
@@ -18,6 +19,8 @@ const LATE = 0.05;
 const find = (id) => document.getElementById(id);
 const canvas = find("court");
 const button = find("play");
+const soundButton = find("sound");
+const sounds = soundsOf();
 const show = courtOf(canvas);
 
 const held = new Set();
@@ -45,6 +48,7 @@ function frame(now) {
   if (!running) return;
   const events = step(game, input, Math.min(LATE, Math.max(0, now - before) / 1000));
   before = now;
+  if (soundButton.ariaPressed === "true") for (const event of events) sounds.play(event);
   say(events);
   show(game);
   if (game.over) stop("Play again");
@@ -74,6 +78,16 @@ function pause() {
 }
 
 button.addEventListener("click", () => (running ? pause() : start()));
+
+// The sound is off until the visitor asks for it.
+soundButton.addEventListener("click", () => {
+  const on = soundButton.ariaPressed !== "true";
+  soundButton.ariaPressed = String(on);
+  if (on) {
+    sounds.open();
+    sounds.play("bat");
+  }
+});
 
 function press(event) {
   const move = KEYS.get(event.code);

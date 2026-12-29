@@ -25,7 +25,7 @@ check = "npm test"
 # board are on main too: give the push trigger of that workflow `paths-ignore: ["**.md", ".claude/**", "measures/**"]`, or
 # each of them starts a deploy.
 deploy = "deploy.yml"
-# site = "www.example.com"
+site = "3fx79e945k.execute-api.eu-west-2.amazonaws.com"
 
 # Where bin/worktree-add puts the worktrees of this repository, as a path from this folder. Without the key it is
 # "../worktrees-" and the name of the folder.

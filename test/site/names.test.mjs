@@ -11,8 +11,8 @@ import { describe, it } from "node:test";
 const NAMES = /pong|atari/i;
 // Text alone: a picture, a sound or a typeface of another maker cannot be in one of these with nobody seeing it.
 const KINDS = new Set([".css", ".html", ".js", ".mjs", ".svg"]);
-// The addresses of others that the site names. A page links to the first two, and the third names the form of a picture.
-const ADDRESSES = new Set(["https://www.gnu.org/licenses/agpl-3.0.html", "https://github.com/polycode-public/avon-proof", "http://www.w3.org/2000/svg", "http://localhost", "http://127.0.0.1:${server.address().port}/"]);
+// The addresses of others that the site names, but for this machine. A page links to the first two, and the third names the form of a picture.
+const ADDRESSES = new Set(["https://www.gnu.org/licenses/agpl-3.0.html", "https://github.com/polycode-public/avon-proof", "http://www.w3.org/2000/svg"]);
 
 const site = new URL("../../site/", import.meta.url);
 const paths = readdirSync(site, { recursive: true, withFileTypes: true })
@@ -38,7 +38,7 @@ describe("the site", () => {
 
   it("names no other address than those of the list", () => {
     const named = files.filter(({ path }) => isOwn(path)).flatMap(({ text }) => text.match(/https?:\/\/[^\s"'`<)]+/g) ?? []);
-    assert.deepEqual(named.filter((address) => !ADDRESSES.has(address)), []);
+    assert.deepEqual(named.filter((address) => !ADDRESSES.has(address) && !/^http:\/\/(localhost|127\.0\.0\.1)\b/.test(address)), []);
   });
 });
 
